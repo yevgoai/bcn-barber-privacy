@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCN Barber Assistant — sign-in</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 16px;color:#111;background:#fff;text-align:center}</style>
+</head><body>
+<h1>BCN Barber Assistant</h1>
+<p id="m">Finishing Threads sign-in…</p>
+<script>
+// Returns the Threads authorization result to the BCN Barber Assistant app running on the staff computer.
+var q = location.search || "";
+if (q.indexOf("code=") >= 0 || q.indexOf("error") >= 0) {
+  location.replace("http://localhost:8765/callback" + q);
+} else {
+  document.getElementById("m").textContent = "No authorization data. Please start sign-in from the app.";
+}
+</script>
+</body></html>
